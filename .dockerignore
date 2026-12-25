@@ -1,0 +1,4 @@
+# Only the files required by Dockerfile's COPY step.
+**
+!app.py
+!requirements.txt

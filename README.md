@@ -22,3 +22,14 @@ The function attempts to write `watermarked_sample.avi` using the XVID codec. Us
 ## Development
 
 Run `python -m py_compile app.py` for a syntax check. This does not exercise codecs or remote services. Keep credentials outside source control. The example scheduler is not ready for deployment.
+
+## Offline tests
+
+In a separate Python 3.12 virtual environment, run these commands from the repository root.
+
+```sh
+python -m pip install --only-binary=:all: opencv-python-headless numpy
+python -m unittest discover -s tests -v
+```
+
+The tests replace the upload clients and scheduling clock with mocks. The codec test creates a temporary MJPG clip, applies the overlay and decodes the XVID output. If it fails, check that your OpenCV build supports both codecs. No account or private footage is needed.

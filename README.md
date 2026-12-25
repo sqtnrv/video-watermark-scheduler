@@ -6,12 +6,14 @@ A Python experiment with two independent pieces of a video publishing workflow. 
 
 ## Try the local overlay
 
-Use Python 3.11 in a virtual environment. Choose a short 640 × 480 clip at 20 frames per second that you own or have permission to edit. Put it in the working directory as `sample.avi`.
+Use Python 3.11 in a virtual environment. Choose a short 640 × 480 clip at 20 frames per second that you own or have permission to edit. Put it in the working directory as `sample.avi` and skip the generator below, or use the generator for a silent moving square.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+# Optional: create a synthetic input instead of supplying your own clip.
+python -m examples.sample
 python -c "from app import add_watermark; add_watermark('sample.avi', 'Sample')"
 ```
 

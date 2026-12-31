@@ -33,3 +33,25 @@ python -m unittest discover -s tests -v
 ```
 
 The tests replace the upload clients and scheduling clock with mocks. The codec test creates a temporary MJPG clip, applies the overlay and decodes the XVID output. If it fails, check that your OpenCV build supports both codecs. No account or private footage is needed.
+
+## If the overlay produces an empty file
+
+1. Run the example from the directory containing `sample.avi`. Pass the filename alone because the prototype prefixes the entire input string with `watermarked_`.
+2. Check whether OpenCV can decode the first frame before trying another output codec.
+
+   ```sh
+   python - <<'PY'
+   import cv2
+   clip = cv2.VideoCapture("sample.avi")
+   try:
+       ok, frame = clip.read()
+       if not ok:
+           raise SystemExit("Cannot decode the first frame")
+       print("Width, height:", frame.shape[1], frame.shape[0])
+       print("Frames per second:", clip.get(cv2.CAP_PROP_FPS))
+   finally:
+       clip.release()
+   PY
+   ```
+
+3. Expect 640 × 480 at 20 fps for the generated sample. If the input matches, run the offline codec test from the repository root with `python -m unittest discover -s tests -p test_codec.py`. The generator uses MJPG while the overlay writes XVID, so a working generator alone does not establish that the output encoder is available.
